@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Lora', ui-serif, Georgia, serif;
+
+    /* Soft Book theme - Light */
+    --color-book-bg: #FAF6EF;
+    --color-book-surface: #FFFFFF;
+    --color-book-primary: #8B5E3C;
+    --color-book-accent: #5B7553;
+    --color-book-text: #3F3A34;
+    --color-book-muted: #9C8F85;
+    --color-book-border: #E8DFD0;
+}
+
+@layer base {
+    html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-book-bg);
+        color: var(--color-book-text);
+        font-family: var(--font-sans);
+    }
+
+    .dark body {
+        background-color: #1C1917;
+        color: #E7E0D6;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-[#8B5E3C] text-white font-semibold px-5 py-2.5 rounded-2xl
+               hover:bg-[#7A5235] active:scale-95 transition-all duration-150
+               min-h-[44px] flex items-center justify-center;
+    }
+
+    .btn-secondary {
+        @apply bg-[#5B7553] text-white font-semibold px-5 py-2.5 rounded-2xl
+               hover:bg-[#4E6647] active:scale-95 transition-all duration-150
+               min-h-[44px] flex items-center justify-center;
+    }
+
+    .card {
+        @apply bg-white rounded-2xl shadow-sm border border-[#E8DFD0] overflow-hidden;
+    }
+
+    .dark .card {
+        @apply bg-[#292524] border-[#3A3530];
+    }
+
+    .input-field {
+        @apply w-full border border-[#E8DFD0] rounded-xl px-4 py-3 text-base
+               bg-white placeholder-[#9C8F85] focus:outline-none focus:ring-2
+               focus:ring-[#8B5E3C] focus:border-transparent transition-all;
+    }
+
+    .dark .input-field {
+        @apply bg-[#292524] border-[#3A3530] text-[#E7E0D6];
+    }
+
+    /* Skeleton loading */
+    .skeleton {
+        @apply animate-pulse bg-[#E8DFD0] rounded;
+    }
+
+    .dark .skeleton {
+        @apply bg-[#3A3530];
+    }
+}
