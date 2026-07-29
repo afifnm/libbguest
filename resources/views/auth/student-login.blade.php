@@ -6,21 +6,21 @@
     <title>Login Siswa — {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-[#FAF6EF] dark:bg-[#1C1917] flex items-center justify-center px-4 py-10 font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif">
+<body class="min-h-full bg-[#F4F9FF] dark:bg-[#071827] flex items-center justify-center px-4 py-10 font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif">
 
     <div class="w-full max-w-sm">
         {{-- Logo & Title --}}
         <div class="text-center mb-8">
             <div class="text-5xl mb-3">📚</div>
-            <h1 class="text-2xl font-bold text-[#8B5E3C] dark:text-[#C8A27A]" style="font-family: 'Lora', serif">
+            <h1 class="text-2xl font-bold text-[#0284C7] dark:text-[#7DD3FC]" style="font-family: 'Lora', serif">
                 Pustaka SMKN 2 KA
             </h1>
-            <p class="text-[#9C8F85] dark:text-[#5C5550] text-sm mt-1">Perpustakaan Digital</p>
+            <p class="text-[#64748B] dark:text-[#7C9AAF] text-sm mt-1">Perpustakaan Digital</p>
         </div>
 
         {{-- Card --}}
-        <div class="bg-white dark:bg-[#292524] rounded-2xl shadow-sm border border-[#E8DFD0] dark:border-[#3A3530] p-6">
-            <h2 class="text-lg font-semibold text-center text-[#3F3A34] dark:text-[#E7E0D6] mb-5">
+        <div class="bg-white dark:bg-[#0F2538] rounded-2xl shadow-sm border border-[#D7EAF8] dark:border-[#1E3A4F] p-6">
+            <h2 class="text-lg font-semibold text-center text-[#1E3A5F] dark:text-[#E6F4FF] mb-5">
                 Masuk dengan NIS
             </h2>
 
@@ -28,7 +28,7 @@
                 @csrf
                 <div class="space-y-4">
                     <div>
-                        <label for="nis" class="block text-sm font-medium text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">
+                        <label for="nis" class="block text-sm font-medium text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">
                             Nomor Induk Siswa (NIS)
                         </label>
                         <input
@@ -40,8 +40,8 @@
                             value="{{ old('nis') }}"
                             placeholder="Masukkan NIS kamu"
                             autofocus
-                            class="w-full border rounded-xl px-4 py-3 text-base bg-white dark:bg-[#1C1917] text-[#3F3A34] dark:text-[#E7E0D6] placeholder-[#9C8F85] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C] transition-all
-                                   {{ $errors->has('nis') ? 'border-red-400' : 'border-[#E8DFD0] dark:border-[#3A3530]' }}"
+                            class="w-full border rounded-xl px-4 py-3 text-base bg-white dark:bg-[#071827] text-[#1E3A5F] dark:text-[#E6F4FF] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition-all
+                                   {{ $errors->has('nis') ? 'border-red-400' : 'border-[#D7EAF8] dark:border-[#1E3A4F]' }}"
                         >
                         @error('nis')
                         <p class="mt-1.5 text-sm text-red-500 flex items-center gap-1">
@@ -54,24 +54,31 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full bg-[#8B5E3C] hover:bg-[#7A5235] text-white font-semibold py-3 rounded-xl transition-colors duration-150 active:scale-95 min-h-[48px] text-base">
+                        class="w-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold py-3 rounded-xl transition-colors duration-150 active:scale-95 min-h-[48px] text-base">
                         Masuk
                     </button>
+
+                    <div class="flex items-start gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-2.5 text-xs leading-relaxed text-[#075985] dark:border-[#164E63] dark:bg-[#082F49]/50 dark:text-[#BAE6FD]">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <p>Kamu akan tetap masuk di perangkat ini sampai memilih Logout. Selalu logout jika memakai perangkat bersama.</p>
+                    </div>
                 </div>
             </form>
         </div>
 
         {{-- Admin link --}}
-        <p class="text-center mt-4 text-xs text-[#9C8F85] dark:text-[#5C5550]">
+        <p class="text-center mt-4 text-xs text-[#64748B] dark:text-[#7C9AAF]">
             Petugas perpustakaan?
-            <a href="{{ route('admin.login') }}" class="text-[#8B5E3C] dark:text-[#C8A27A] hover:underline font-medium">
+            <a href="{{ route('admin.login') }}" class="text-[#0284C7] dark:text-[#7DD3FC] hover:underline font-medium">
                 Login Admin
             </a>
         </p>
 
         {{-- Theme toggle --}}
         <div class="flex justify-center mt-4">
-            <button @click="toggle()" class="text-xs text-[#9C8F85] dark:text-[#5C5550] hover:text-[#8B5E3C] dark:hover:text-[#C8A27A] flex items-center gap-1 p-2">
+            <button @click="toggle()" class="text-xs text-[#64748B] dark:text-[#7C9AAF] hover:text-[#0284C7] dark:hover:text-[#7DD3FC] flex items-center gap-1 p-2">
                 <svg x-show="!isDark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
                 </svg>

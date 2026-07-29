@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\Student;
+use App\Models\User;
 
 return [
 
@@ -42,10 +42,12 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            'remember' => (int) env('AUTH_REMEMBER_DURATION', 576000),
         ],
         'student' => [
             'driver' => 'session',
             'provider' => 'students',
+            'remember' => (int) env('AUTH_REMEMBER_DURATION', 576000),
         ],
     ],
 

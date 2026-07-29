@@ -3,20 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Student extends Authenticatable
 {
-    protected $rememberTokenName = null;
-
     protected $fillable = [
         'nis',
         'name',
         'entry_year',
         'major_code',
         'is_active',
+    ];
+
+    protected $hidden = [
+        'remember_token',
     ];
 
     protected $casts = [
@@ -34,19 +35,18 @@ class Student extends Authenticatable
             $tingkat = $now->month >= 7 ? $diff + 1 : $diff;
 
             return match (true) {
-                $tingkat <= 0  => 'Belum Aktif',
+                $tingkat <= 0 => 'Belum Aktif',
                 $tingkat === 1 => 'X',
                 $tingkat === 2 => 'XI',
                 $tingkat === 3 => 'XII',
-                default        => 'Alumni',
+                default => 'Alumni',
             };
         });
     }
 
     protected function className(): Attribute
     {
-        return Attribute::get(fn (): string =>
-            trim($this->grade . ' ' . $this->major_code)
+        return Attribute::get(fn (): string => trim($this->grade.' '.$this->major_code)
         );
     }
 

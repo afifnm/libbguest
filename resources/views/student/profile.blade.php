@@ -4,26 +4,26 @@
 
 @section('content')
 <div class="max-w-lg mx-auto px-4 pt-5">
-    <h1 class="text-lg font-bold text-[#3F3A34] dark:text-[#E7E0D6] mb-4" style="font-family: 'Lora', serif">Profil</h1>
+    <h1 class="text-lg font-bold text-[#1E3A5F] dark:text-[#E6F4FF] mb-4" style="font-family: 'Lora', serif">Profil</h1>
 
-    <div class="bg-white dark:bg-[#292524] rounded-2xl border border-[#E8DFD0] dark:border-[#3A3530] p-5 mb-4">
+    <div class="bg-white dark:bg-[#0F2538] rounded-2xl border border-[#D7EAF8] dark:border-[#1E3A4F] p-5 mb-4">
         <div class="flex items-center gap-4 mb-4">
-            <div class="w-14 h-14 rounded-full bg-[#8B5E3C]/10 flex items-center justify-center text-2xl">👤</div>
+            <div class="w-14 h-14 rounded-full bg-[#0284C7]/10 flex items-center justify-center text-2xl">👤</div>
             <div>
-                <div class="font-semibold text-[#3F3A34] dark:text-[#E7E0D6]">{{ $student->name }}</div>
-                <div class="text-sm text-[#9C8F85]">NIS: {{ $student->nis }}</div>
-                <div class="text-sm text-[#8B5E3C] dark:text-[#C8A27A] font-medium">{{ $student->class_name }}</div>
+                <div class="font-semibold text-[#1E3A5F] dark:text-[#E6F4FF]">{{ $student->name }}</div>
+                <div class="text-sm text-[#64748B]">NIS: {{ $student->nis }}</div>
+                <div class="text-sm text-[#0284C7] dark:text-[#7DD3FC] font-medium">{{ $student->class_name }}</div>
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-[#E8DFD0] dark:border-[#3A3530]">
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-[#D7EAF8] dark:border-[#1E3A4F]">
             <div class="text-center">
-                <div class="text-xl font-bold text-[#8B5E3C] dark:text-[#C8A27A]">{{ $thisMonthVisits }}</div>
-                <div class="text-xs text-[#9C8F85]">Kunjungan Bulan Ini</div>
+                <div class="text-xl font-bold text-[#0284C7] dark:text-[#7DD3FC]">{{ $thisMonthVisits }}</div>
+                <div class="text-xs text-[#64748B]">Kunjungan Bulan Ini</div>
             </div>
             <div class="text-center">
-                <div class="text-xl font-bold text-[#8B5E3C] dark:text-[#C8A27A]">{{ $totalVisits }}</div>
-                <div class="text-xs text-[#9C8F85]">Total Kunjungan</div>
+                <div class="text-xl font-bold text-[#0284C7] dark:text-[#7DD3FC]">{{ $totalVisits }}</div>
+                <div class="text-xs text-[#64748B]">Total Kunjungan</div>
             </div>
         </div>
     </div>

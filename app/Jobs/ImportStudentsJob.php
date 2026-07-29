@@ -13,6 +13,8 @@ class ImportStudentsJob implements ShouldQueue
 {
     use Queueable;
 
+    private const IMPORT_HEADERS = ['nis', 'nama', 'tahun_masuk', 'jurusan_kode'];
+
     public int $timeout = 300;
 
     public function __construct(
@@ -24,7 +26,22 @@ class ImportStudentsJob implements ShouldQueue
     public function handle(): void
     {
         $rows    = Excel::toArray(null, Storage::path($this->filePath))[0] ?? [];
-        $header  = array_map('trim', array_shift($rows) ?? []);
+        $header = array_map(
+            fn ($value) => strtolower(trim((string) $value)),
+            array_shift($rows) ?? []
+        );
+
+        if ($header !== self::IMPORT_HEADERS) {
+            Storage::delete($this->filePath);
+
+            Cache::put($this->jobKey, [
+                'done' => true,
+                'success' => 0,
+                'errors' => ['Urutan kolom wajib: nis, nama, tahun_masuk, jurusan_kode.'],
+            ], 3600);
+
+            return;
+        }
 
         $colMap  = array_flip($header);
         $success = 0;

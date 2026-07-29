@@ -6,7 +6,7 @@
 <div class="space-y-5" x-data="studentPage()" @keydown.escape.window="showForm = false; showDelete = false">
 
     {{-- Header Card --}}
-    <div class="animate-rise bg-gradient-to-r from-rose-400 via-pink-400 to-fuchsia-400 rounded-3xl p-5 lg:p-6 text-white shadow-lg shadow-rose-400/25 flex items-center justify-between flex-wrap gap-4">
+    <div class="animate-rise bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 rounded-3xl p-5 lg:p-6 text-white shadow-lg shadow-sky-400/25 flex items-center justify-between flex-wrap gap-4">
         <div class="flex items-center gap-4">
             <span class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl animate-pop">🎓</span>
             <div>
@@ -27,7 +27,7 @@
     </div>
 
     {{-- Import Form --}}
-    <div class="animate-rise-1 bg-white dark:bg-[#292524] rounded-2xl border border-[#E8DFD0] dark:border-[#3A3530] p-4"
+    <div class="animate-rise-1 bg-white dark:bg-[#0F2538] rounded-2xl border border-[#D7EAF8] dark:border-[#1E3A4F] p-4"
          x-data="{ open: false }">
         <button @click="open = !open" class="text-sm font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center">📤</span>
@@ -44,18 +44,20 @@
             <form method="POST" action="{{ route('admin.students.import') }}" enctype="multipart/form-data" class="flex flex-wrap gap-3 items-end">
                 @csrf
                 <div>
-                    <label class="block text-xs font-medium text-[#9C8F85] mb-1">File Excel (.xlsx)</label>
+                    <label class="block text-xs font-medium text-[#64748B] mb-1">File Excel (.xlsx)</label>
                     <input type="file" name="file" accept=".xlsx" required
-                        class="text-sm text-[#3F3A34] dark:text-[#E7E0D6] file:mr-3 file:border-0 file:bg-teal-50 dark:file:bg-teal-900/30 file:text-teal-600 dark:file:text-teal-400 file:px-3 file:py-1.5 file:rounded-lg file:text-xs file:cursor-pointer file:font-semibold">
+                        class="text-sm text-[#1E3A5F] dark:text-[#E6F4FF] file:mr-3 file:border-0 file:bg-teal-50 dark:file:bg-teal-900/30 file:text-teal-600 dark:file:text-teal-400 file:px-3 file:py-1.5 file:rounded-lg file:text-xs file:cursor-pointer file:font-semibold">
+                    <p class="mt-1 text-[11px] text-[#64748B]">Urutan: nis, nama, tahun_masuk, jurusan_kode</p>
+                    @error('file')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-[#9C8F85] mb-1">Mode Duplikat</label>
-                    <select name="mode" class="border border-[#E8DFD0] dark:border-[#3A3530] rounded-lg px-3 py-1.5 text-sm bg-white dark:bg-[#292524] text-[#3F3A34] dark:text-[#E7E0D6]">
+                    <label class="block text-xs font-medium text-[#64748B] mb-1">Mode Duplikat</label>
+                    <select name="mode" class="border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-lg px-3 py-1.5 text-sm bg-white dark:bg-[#0F2538] text-[#1E3A5F] dark:text-[#E6F4FF]">
                         <option value="skip">Lewati (Skip)</option>
                         <option value="update">Perbarui (Update)</option>
                     </select>
                 </div>
-                <button type="submit" class="bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-500/30 active:scale-95 min-h-[44px]">
+                <button type="submit" class="bg-gradient-to-r from-sky-500 to-cyan-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-500/30 active:scale-95 min-h-[44px]">
                     Preview Import
                 </button>
             </form>
@@ -63,15 +65,15 @@
     </div>
 
     {{-- Bulk Deactivate --}}
-    <details class="animate-rise-2 bg-white dark:bg-[#292524] rounded-2xl border border-[#E8DFD0] dark:border-[#3A3530] p-4">
-        <summary class="text-sm font-medium text-[#9C8F85] cursor-pointer hover:text-rose-500 transition-colors">⚠️ Nonaktifkan Satu Angkatan</summary>
+    <details class="animate-rise-2 bg-white dark:bg-[#0F2538] rounded-2xl border border-[#D7EAF8] dark:border-[#1E3A4F] p-4">
+        <summary class="text-sm font-medium text-[#64748B] cursor-pointer hover:text-rose-500 transition-colors">⚠️ Nonaktifkan Satu Angkatan</summary>
         <form method="POST" action="{{ route('admin.students.bulk.deactivate') }}" class="mt-3 flex gap-3 items-end"
               onsubmit="return confirm('Nonaktifkan semua siswa angkatan ini?')">
             @csrf @method('PATCH')
             <div>
-                <label class="block text-xs font-medium text-[#9C8F85] mb-1">Tahun Masuk</label>
+                <label class="block text-xs font-medium text-[#64748B] mb-1">Tahun Masuk</label>
                 <input type="number" name="entry_year" min="2000" max="{{ now()->year }}" placeholder="{{ now()->year - 3 }}"
-                    class="border border-[#E8DFD0] dark:border-[#3A3530] rounded-lg px-3 py-1.5 text-sm bg-white dark:bg-[#292524] text-[#3F3A34] dark:text-[#E7E0D6] w-28">
+                    class="border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-lg px-3 py-1.5 text-sm bg-white dark:bg-[#0F2538] text-[#1E3A5F] dark:text-[#E6F4FF] w-28">
             </div>
             <button type="submit" class="bg-gradient-to-r from-rose-500 to-red-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-500/30 active:scale-95 min-h-[44px]">
                 Nonaktifkan
@@ -82,47 +84,47 @@
     {{-- Search & Filter --}}
     <form method="GET" class="animate-rise-2 flex flex-wrap gap-2">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="🔍 Cari nama / NIS..."
-            class="flex-1 min-w-[160px] border border-[#E8DFD0] dark:border-[#3A3530] rounded-xl px-4 py-2.5 text-sm bg-white dark:bg-[#292524] text-[#3F3A34] dark:text-[#E7E0D6] focus:outline-none focus:ring-2 focus:ring-rose-400 transition-shadow">
-        <select name="status" class="border border-[#E8DFD0] dark:border-[#3A3530] rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-[#292524] text-[#3F3A34] dark:text-[#E7E0D6]">
+            class="flex-1 min-w-[160px] border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-xl px-4 py-2.5 text-sm bg-white dark:bg-[#0F2538] text-[#1E3A5F] dark:text-[#E6F4FF] focus:outline-none focus:ring-2 focus:ring-rose-400 transition-shadow">
+        <select name="status" class="border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-[#0F2538] text-[#1E3A5F] dark:text-[#E6F4FF]">
             <option value="">Semua Status</option>
             <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Aktif</option>
             <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Non-aktif</option>
         </select>
-        <button type="submit" class="bg-gradient-to-r from-rose-400 to-pink-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-400/30 active:scale-95">Cari</button>
+        <button type="submit" class="bg-gradient-to-r from-sky-500 to-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-400/30 active:scale-95">Cari</button>
     </form>
 
     {{-- Table --}}
-    <div class="animate-rise-3 bg-white dark:bg-[#292524] rounded-2xl border border-[#E8DFD0] dark:border-[#3A3530] overflow-hidden shadow-sm">
+    <div class="animate-rise-3 bg-white dark:bg-[#0F2538] rounded-2xl border border-[#D7EAF8] dark:border-[#1E3A4F] overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
-                <thead class="bg-gradient-to-r from-[#FAF6EF] to-rose-50/50 dark:from-[#1C1917] dark:to-[#1C1917]">
+                <thead class="bg-gradient-to-r from-[#F4F9FF] to-sky-50/70 dark:from-[#071827] dark:to-[#071827]">
                     <tr>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#9C8F85] uppercase">Siswa</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#9C8F85] uppercase hidden sm:table-cell">NIS</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#9C8F85] uppercase hidden md:table-cell">Kelas</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#9C8F85] uppercase">Status</th>
-                        <th class="px-4 py-3 text-right text-xs font-semibold text-[#9C8F85] uppercase">Aksi</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#64748B] uppercase">Siswa</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#64748B] uppercase hidden sm:table-cell">NIS</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#64748B] uppercase hidden md:table-cell">Kelas</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-[#64748B] uppercase">Status</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-[#64748B] uppercase">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E8DFD0] dark:divide-[#3A3530]">
+                <tbody class="divide-y divide-[#D7EAF8] dark:divide-[#1E3A4F]">
                     @forelse($students as $student)
                     @php
-                        $avatarColors = ['from-rose-400 to-pink-500', 'from-amber-400 to-orange-500', 'from-teal-400 to-emerald-500', 'from-violet-400 to-purple-500', 'from-sky-400 to-blue-500'];
+                        $avatarColors = ['from-sky-400 to-blue-500', 'from-cyan-400 to-sky-500', 'from-blue-400 to-indigo-500', 'from-sky-300 to-cyan-500'];
                         $avatar = $avatarColors[crc32($student->name) % count($avatarColors)];
                     @endphp
-                    <tr class="hover:bg-rose-50/40 dark:hover:bg-[#1C1917] transition-colors group">
+                    <tr class="hover:bg-rose-50/40 dark:hover:bg-[#071827] transition-colors group">
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
                                 <span class="w-9 h-9 rounded-xl bg-gradient-to-br {{ $avatar }} text-white text-sm font-bold flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform">
                                     {{ mb_strtoupper(mb_substr($student->name, 0, 1)) }}
                                 </span>
                                 <div>
-                                    <div class="font-medium text-[#3F3A34] dark:text-[#E7E0D6]">{{ $student->name }}</div>
-                                    <div class="text-xs text-[#9C8F85] sm:hidden">{{ $student->nis }}</div>
+                                    <div class="font-medium text-[#1E3A5F] dark:text-[#E6F4FF]">{{ $student->name }}</div>
+                                    <div class="text-xs text-[#64748B] sm:hidden">{{ $student->nis }}</div>
                                 </div>
                             </div>
                         </td>
-                        <td class="px-4 py-3 text-[#9C8F85] hidden sm:table-cell">{{ $student->nis }}</td>
+                        <td class="px-4 py-3 text-[#64748B] hidden sm:table-cell">{{ $student->nis }}</td>
                         <td class="px-4 py-3 hidden md:table-cell">
                             <span class="inline-flex px-2 py-0.5 rounded-lg text-xs font-semibold bg-violet-50 dark:bg-violet-900/20 text-violet-600 dark:text-violet-400">
                                 {{ $student->class_name }}
@@ -136,15 +138,18 @@
                             </span>
                         </td>
                         <td class="px-4 py-3 text-right">
+                            @php
+                                $studentEditPayload = [
+                                    'id' => $student->id,
+                                    'name' => $student->name,
+                                    'nis' => $student->nis,
+                                    'entry_year' => $student->entry_year,
+                                    'major_code' => $student->major_code,
+                                    'is_active' => $student->is_active,
+                                ];
+                            @endphp
                             <div class="flex items-center justify-end gap-1">
-                                <button @click='openEdit(@json([
-                                        "id" => $student->id,
-                                        "name" => $student->name,
-                                        "nis" => $student->nis,
-                                        "entry_year" => $student->entry_year,
-                                        "major_code" => $student->major_code,
-                                        "is_active" => $student->is_active,
-                                    ], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP))'
+                                <button type="button" @click="openEdit(@js($studentEditPayload))"
                                    class="text-xs font-semibold bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 px-3 py-1.5 rounded-lg hover:bg-amber-500 hover:text-white transition-all hover:-translate-y-0.5 active:scale-95">
                                     ✏️ Edit
                                 </button>
@@ -157,7 +162,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-4 py-12 text-center text-[#9C8F85]">
+                        <td colspan="5" class="px-4 py-12 text-center text-[#64748B]">
                             <div class="text-4xl mb-2">🪹</div>
                             Belum ada siswa terdaftar.
                             <button @click="openCreate()" class="text-rose-500 font-semibold hover:underline ml-1">Tambah sekarang</button>
@@ -184,10 +189,10 @@
                  x-transition:leave="transition ease-in duration-200"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 translate-y-4 scale-95"
-                 class="relative w-full max-w-lg bg-white dark:bg-[#292524] rounded-3xl shadow-2xl overflow-hidden">
+                 class="relative w-full max-w-lg bg-white dark:bg-[#0F2538] rounded-3xl shadow-2xl overflow-hidden">
 
                 {{-- Modal header --}}
-                <div class="bg-gradient-to-r from-rose-400 to-pink-500 px-6 py-4 flex items-center justify-between">
+                <div class="bg-gradient-to-r from-sky-400 to-blue-500 px-6 py-4 flex items-center justify-between">
                     <h2 class="text-lg font-bold text-white flex items-center gap-2" style="font-family: 'Lora', serif">
                         <span x-text="mode === 'create' ? '✨' : '✏️'"></span>
                         <span x-text="mode === 'create' ? 'Tambah Siswa' : 'Edit Siswa'"></span>
@@ -203,40 +208,40 @@
                     <input type="hidden" name="_id" :value="form.id">
 
                     <div>
-                        <label class="block text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">Nama Lengkap *</label>
+                        <label class="block text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">Nama Lengkap *</label>
                         <input type="text" name="name" x-model="form.name" required class="input-field @error('name') border-red-400 ring-2 ring-red-200 @enderror">
                         @error('name')<p class="mt-1 text-xs text-red-500 font-medium">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">NIS *</label>
+                        <label class="block text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">NIS *</label>
                         <input type="text" name="nis" x-model="form.nis" required inputmode="numeric" pattern="[0-9]*" class="input-field @error('nis') border-red-400 ring-2 ring-red-200 @enderror">
                         @error('nis')<p class="mt-1 text-xs text-red-500 font-medium">{{ $message }}</p>@enderror
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">Tahun Masuk *</label>
+                            <label class="block text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">Tahun Masuk *</label>
                             <input type="number" name="entry_year" x-model="form.entry_year" min="2000" max="{{ now()->year + 1 }}" required class="input-field">
                             @error('entry_year')<p class="mt-1 text-xs text-red-500 font-medium">{{ $message }}</p>@enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">Jurusan/Rombel</label>
+                            <label class="block text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">Jurusan/Rombel</label>
                             <input type="text" name="major_code" x-model="form.major_code" placeholder="cth: RC, TKJ 1" class="input-field">
                         </div>
                     </div>
-                    <label class="flex items-center gap-3 p-3 rounded-xl bg-[#FAF6EF] dark:bg-[#1C1917] cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-colors">
+                    <label class="flex items-center gap-3 p-3 rounded-xl bg-[#F4F9FF] dark:bg-[#071827] cursor-pointer hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-colors">
                         <input type="hidden" name="is_active" value="0">
                         <input type="checkbox" name="is_active" value="1" x-model="form.is_active" class="w-4 h-4 accent-emerald-500">
-                        <span class="text-sm font-medium text-[#3F3A34] dark:text-[#E7E0D6]">Siswa Aktif</span>
+                        <span class="text-sm font-medium text-[#1E3A5F] dark:text-[#E6F4FF]">Siswa Aktif</span>
                         <span x-show="form.is_active" class="ml-auto text-xs font-bold text-emerald-500 animate-pop">✓ Aktif</span>
                     </label>
 
                     <div class="flex gap-3 pt-2">
                         <button type="submit"
-                            class="flex-1 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold px-5 py-3 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-400/40 active:scale-95">
+                            class="flex-1 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold px-5 py-3 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-400/40 active:scale-95">
                             <span x-text="mode === 'create' ? '✨ Simpan Siswa' : '💾 Simpan Perubahan'"></span>
                         </button>
                         <button type="button" @click="showForm = false"
-                            class="px-5 py-3 rounded-xl font-semibold text-[#9C8F85] bg-[#FAF6EF] dark:bg-[#1C1917] hover:bg-[#E8DFD0] dark:hover:bg-[#3A3530] transition-colors">
+                            class="px-5 py-3 rounded-xl font-semibold text-[#64748B] bg-[#F4F9FF] dark:bg-[#071827] hover:bg-[#D7EAF8] dark:hover:bg-[#1E3A4F] transition-colors">
                             Batal
                         </button>
                     </div>
@@ -258,11 +263,11 @@
                  x-transition:leave="transition ease-in duration-200"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 translate-y-4 scale-95"
-                 class="relative w-full max-w-sm bg-white dark:bg-[#292524] rounded-3xl shadow-2xl p-6 text-center">
+                 class="relative w-full max-w-sm bg-white dark:bg-[#0F2538] rounded-3xl shadow-2xl p-6 text-center">
 
                 <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-3xl animate-pop">🗑️</div>
-                <h2 class="text-lg font-bold text-[#3F3A34] dark:text-[#E7E0D6] mb-1" style="font-family: 'Lora', serif">Hapus Siswa?</h2>
-                <p class="text-sm text-[#9C8F85] mb-5">
+                <h2 class="text-lg font-bold text-[#1E3A5F] dark:text-[#E6F4FF] mb-1" style="font-family: 'Lora', serif">Hapus Siswa?</h2>
+                <p class="text-sm text-[#64748B] mb-5">
                     Data <strong class="text-red-500" x-text="deleteName"></strong> beserta riwayat kunjungannya akan dihapus permanen.
                 </p>
 
@@ -273,7 +278,7 @@
                         Ya, Hapus
                     </button>
                     <button type="button" @click="showDelete = false"
-                        class="flex-1 px-4 py-3 rounded-xl font-semibold text-[#9C8F85] bg-[#FAF6EF] dark:bg-[#1C1917] hover:bg-[#E8DFD0] dark:hover:bg-[#3A3530] transition-colors">
+                        class="flex-1 px-4 py-3 rounded-xl font-semibold text-[#64748B] bg-[#F4F9FF] dark:bg-[#071827] hover:bg-[#D7EAF8] dark:hover:bg-[#1E3A4F] transition-colors">
                         Batal
                     </button>
                 </form>

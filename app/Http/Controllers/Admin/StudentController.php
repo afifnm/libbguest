@@ -15,6 +15,8 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class StudentController extends Controller
 {
+    private const IMPORT_HEADERS = ['nis', 'nama', 'tahun_masuk', 'jurusan_kode'];
+
     public function index(Request $request): View
     {
         $students = Student::when($request->search, fn ($q, $s) =>
@@ -95,11 +97,11 @@ class StudentController extends Controller
 
     public function downloadTemplate(): \Symfony\Component\HttpFoundation\StreamedResponse
     {
-        $headers = ['nama', 'nis', 'tahun_masuk', 'jurusan_kode'];
+        $headers = self::IMPORT_HEADERS;
         $path    = storage_path('app/student_import_template.xlsx');
 
         // Create a simple template using PHP array export
-        $data    = [['Nama Lengkap Siswa', '100001', '2025', 'RC']];
+        $data    = [['100001', 'Nama Lengkap Siswa', '2025', 'RC']];
 
         $writer = \Maatwebsite\Excel\Facades\Excel::raw(
             new class($headers, $data) implements \Maatwebsite\Excel\Concerns\FromArray {
@@ -132,7 +134,20 @@ class StudentController extends Controller
         $path = $request->file('file')->store('imports', 'local');
         $rows = Excel::toArray(null, Storage::path($path))[0] ?? [];
 
-        $header  = array_map('trim', array_shift($rows) ?? []);
+        $header = array_map(
+            fn ($value) => strtolower(trim((string) $value)),
+            array_shift($rows) ?? []
+        );
+
+        if ($header !== self::IMPORT_HEADERS) {
+            Storage::delete($path);
+
+            return redirect()->route('admin.students.index')
+                ->withErrors([
+                    'file' => 'Urutan kolom wajib: nis, nama, tahun_masuk, jurusan_kode.',
+                ]);
+        }
+
         $colMap  = array_flip($header);
         $preview = [];
         $errors  = [];

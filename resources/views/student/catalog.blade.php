@@ -6,20 +6,20 @@
 <div x-data="catalog()" class="max-w-lg mx-auto px-3">
 
     {{-- Sticky Header --}}
-    <header class="sticky top-0 z-30 bg-[#FAF6EF] dark:bg-[#1C1917] pt-4 pb-2">
+    <header class="sticky top-0 z-30 bg-[#F4F9FF] dark:bg-[#071827] pt-4 pb-2">
         {{-- Greeting --}}
         <div class="flex items-center justify-between mb-3">
             <div>
-                <h1 class="text-base font-bold text-[#3F3A34] dark:text-[#E7E0D6]">
+                <h1 class="text-base font-bold text-[#1E3A5F] dark:text-[#E6F4FF]">
                     Halo, {{ Auth::guard('student')->user()->name }}! 👋
                 </h1>
-                <p class="text-xs text-[#9C8F85]">{{ Auth::guard('student')->user()->class_name }}</p>
+                <p class="text-xs text-[#64748B]">{{ Auth::guard('student')->user()->class_name }}</p>
             </div>
-            <button @click="toggle()" class="p-2 rounded-xl hover:bg-white dark:hover:bg-[#292524] transition-colors">
-                <svg x-show="!isDark" class="w-5 h-5 text-[#9C8F85]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button @click="toggle()" class="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0F2538] transition-colors">
+                <svg x-show="!isDark" class="w-5 h-5 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
                 </svg>
-                <svg x-show="isDark" class="w-5 h-5 text-[#9C8F85]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg x-show="isDark" class="w-5 h-5 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
                 </svg>
             </button>
@@ -27,25 +27,25 @@
 
         {{-- Search Bar --}}
         <div class="relative">
-            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9C8F85]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
             <input type="text" x-model="query"
                    @input.debounce.300ms="search()"
                    placeholder="Cari judul atau pengarang..."
-                   class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#292524] border border-[#E8DFD0] dark:border-[#3A3530] rounded-xl text-sm text-[#3F3A34] dark:text-[#E7E0D6] placeholder-[#9C8F85] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C] transition-all">
-            <button x-show="query" @click="query=''; search()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#9C8F85] hover:text-[#8B5E3C]">×</button>
+                   class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0F2538] border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-xl text-sm text-[#1E3A5F] dark:text-[#E6F4FF] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition-all">
+            <button x-show="query" @click="query=''; search()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0284C7]">×</button>
         </div>
     </header>
 
     {{-- Latest Books (horizontal scroll) --}}
     <div x-show="!query" class="mt-4">
-        <h2 class="text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6] mb-3">📚 Buku Terbaru</h2>
+        <h2 class="text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] mb-3">📚 Buku Terbaru</h2>
         <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
             @forelse($latestBooks as $book)
             <a href="{{ route('student.book.show', $book->slug) }}"
                class="shrink-0 w-28 snap-start group">
-                <div class="aspect-[2/3] rounded-xl overflow-hidden bg-[#E8DFD0] dark:bg-[#3A3530] mb-1.5">
+                <div class="aspect-[2/3] rounded-xl overflow-hidden bg-[#D7EAF8] dark:bg-[#1E3A4F] mb-1.5">
                     @if($book->images->first())
                     <img src="{{ asset('storage/' . str_replace('.webp', '_thumb.webp', $book->images->first()->path)) }}"
                          alt="{{ $book->title }}"
@@ -55,25 +55,25 @@
                     <div class="w-full h-full flex items-center justify-center text-2xl">📚</div>
                     @endif
                 </div>
-                <p class="text-xs font-medium text-[#3F3A34] dark:text-[#E7E0D6] line-clamp-2 leading-tight">{{ $book->title }}</p>
+                <p class="text-xs font-medium text-[#1E3A5F] dark:text-[#E6F4FF] line-clamp-2 leading-tight">{{ $book->title }}</p>
             </a>
             @empty
-            <p class="text-sm text-[#9C8F85] py-4">Belum ada buku.</p>
+            <p class="text-sm text-[#64748B] py-4">Belum ada buku.</p>
             @endforelse
         </div>
     </div>
 
     {{-- Grid Title --}}
     <div class="flex items-center justify-between mt-5 mb-3">
-        <h2 class="text-sm font-semibold text-[#3F3A34] dark:text-[#E7E0D6]" x-text="query ? 'Hasil Pencarian' : 'Semua Buku'"></h2>
-        <span class="text-xs text-[#9C8F85]" x-text="books.length + ' buku'"></span>
+        <h2 class="text-sm font-semibold text-[#1E3A5F] dark:text-[#E6F4FF]" x-text="query ? 'Hasil Pencarian' : 'Semua Buku'"></h2>
+        <span class="text-xs text-[#64748B]" x-text="books.length + ' buku'"></span>
     </div>
 
     {{-- Book Grid --}}
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <template x-for="book in books" :key="book.id">
             <a :href="'/buku/' + book.slug" class="group">
-                <div class="aspect-[2/3] rounded-2xl overflow-hidden bg-[#E8DFD0] dark:bg-[#3A3530] mb-2 shadow-sm">
+                <div class="aspect-[2/3] rounded-2xl overflow-hidden bg-[#D7EAF8] dark:bg-[#1E3A4F] mb-2 shadow-sm">
                     <template x-if="book.images && book.images[0]">
                         <img :src="'/storage/' + book.images[0].path.replace('.webp', '_thumb.webp')"
                              :alt="book.title"
@@ -84,8 +84,8 @@
                         <div class="w-full h-full flex items-center justify-center text-4xl">📚</div>
                     </template>
                 </div>
-                <p class="text-xs font-semibold text-[#3F3A34] dark:text-[#E7E0D6] line-clamp-2 leading-snug" x-text="book.title"></p>
-                <p class="text-xs text-[#9C8F85] truncate mt-0.5" x-text="book.author"></p>
+                <p class="text-xs font-semibold text-[#1E3A5F] dark:text-[#E6F4FF] line-clamp-2 leading-snug" x-text="book.title"></p>
+                <p class="text-xs text-[#64748B] truncate mt-0.5" x-text="book.author"></p>
             </a>
         </template>
 
@@ -104,10 +104,10 @@
     {{-- Infinite scroll trigger --}}
     <div x-intersect="loadMore()" class="h-20 flex items-center justify-center">
         <template x-if="loading && books.length > 0">
-            <div class="w-6 h-6 border-2 border-[#8B5E3C] border-t-transparent rounded-full animate-spin"></div>
+            <div class="w-6 h-6 border-2 border-[#0284C7] border-t-transparent rounded-full animate-spin"></div>
         </template>
         <template x-if="!hasMore && books.length > 0">
-            <p class="text-xs text-[#9C8F85]">Semua buku sudah ditampilkan</p>
+            <p class="text-xs text-[#64748B]">Semua buku sudah ditampilkan</p>
         </template>
     </div>
 

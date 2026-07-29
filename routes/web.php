@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\QrController;
 use App\Http\Controllers\Admin\VisitExportController;
+use App\Http\Controllers\Admin\VisitController as AdminVisitController;
 use Illuminate\Support\Facades\Route;
 
 // -------------------------------------------
@@ -75,7 +76,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/students/import/confirm', [StudentController::class, 'importConfirm'])->name('students.import.confirm');
         Route::patch('/students/bulk/deactivate', [StudentController::class, 'bulkDeactivate'])->name('students.bulk.deactivate');
 
-        // Visit export
+        // Visits
+        Route::get('/visits', [AdminVisitController::class, 'index'])->name('visits.index');
         Route::get('/visits/export', [VisitExportController::class, 'export'])->name('visits.export');
     });
 });

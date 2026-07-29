@@ -2,6 +2,8 @@
 
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -9,14 +11,14 @@
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Lora', ui-serif, Georgia, serif;
 
-    /* Soft Book theme - Light */
-    --color-book-bg: #FAF6EF;
+    /* SMKN 2 Karanganyar - Light Blue */
+    --color-book-bg: #F4F9FF;
     --color-book-surface: #FFFFFF;
-    --color-book-primary: #8B5E3C;
-    --color-book-accent: #5B7553;
-    --color-book-text: #3F3A34;
-    --color-book-muted: #9C8F85;
-    --color-book-border: #E8DFD0;
+    --color-book-primary: #0284C7;
+    --color-book-accent: #0EA5E9;
+    --color-book-text: #1E3A5F;
+    --color-book-muted: #64748B;
+    --color-book-border: #D7EAF8;
 }
 
 @layer base {
@@ -32,48 +34,48 @@
     }
 
     .dark body {
-        background-color: #1C1917;
-        color: #E7E0D6;
+        background-color: #071827;
+        color: #E6F4FF;
     }
 }
 
 @layer components {
     .btn-primary {
-        @apply bg-[#8B5E3C] text-white font-semibold px-5 py-2.5 rounded-2xl
-               hover:bg-[#7A5235] active:scale-95 transition-all duration-150
+        @apply bg-[#0284C7] text-white font-semibold px-5 py-2.5 rounded-2xl
+               hover:bg-[#0369A1] active:scale-95 transition-all duration-150
                min-h-[44px] flex items-center justify-center;
     }
 
     .btn-secondary {
-        @apply bg-[#5B7553] text-white font-semibold px-5 py-2.5 rounded-2xl
-               hover:bg-[#4E6647] active:scale-95 transition-all duration-150
+        @apply bg-[#0EA5E9] text-white font-semibold px-5 py-2.5 rounded-2xl
+               hover:bg-[#0284C7] active:scale-95 transition-all duration-150
                min-h-[44px] flex items-center justify-center;
     }
 
     .card {
-        @apply bg-white rounded-2xl shadow-sm border border-[#E8DFD0] overflow-hidden;
+        @apply bg-white rounded-2xl shadow-sm border border-[#D7EAF8] overflow-hidden;
     }
 
     .dark .card {
-        @apply bg-[#292524] border-[#3A3530];
+        @apply bg-[#0F2538] border-[#1E3A4F];
     }
 
     .input-field {
-        @apply w-full border border-[#E8DFD0] rounded-xl px-4 py-3 text-base
-               bg-white placeholder-[#9C8F85] focus:outline-none focus:ring-2
-               focus:ring-[#8B5E3C] focus:border-transparent transition-all;
+        @apply w-full border border-[#D7EAF8] rounded-xl px-4 py-3 text-base
+               bg-white placeholder-[#64748B] focus:outline-none focus:ring-2
+               focus:ring-[#0284C7] focus:border-transparent transition-all;
     }
 
     .dark .input-field {
-        @apply bg-[#292524] border-[#3A3530] text-[#E7E0D6];
+        @apply bg-[#0F2538] border-[#1E3A4F] text-[#E6F4FF];
     }
 
     /* Skeleton loading */
     .skeleton {
-        @apply animate-pulse bg-[#E8DFD0] rounded;
+        @apply animate-pulse bg-[#D7EAF8] rounded;
     }
 
     .dark .skeleton {
-        @apply bg-[#3A3530];
+        @apply bg-[#1E3A4F];
     }
 }

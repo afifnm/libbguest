@@ -13,16 +13,16 @@ class VisitExportController extends Controller
 {
     public function export(Request $request): \Symfony\Component\HttpFoundation\BinaryFileResponse
     {
-        $request->validate([
-            'from' => ['required', 'date'],
-            'to'   => ['required', 'date', 'after_or_equal:from'],
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'major' => ['nullable', 'string', 'max:20'],
+            'entry_year' => ['nullable', 'integer', 'min:2000', 'max:'.(now()->year + 1)],
         ]);
 
-        $from = $request->from;
-        $to   = $request->to;
-
         $visits = Visit::with('student')
-            ->whereBetween('visit_date', [$from, $to])
+            ->filter($filters)
             ->orderBy('visit_date')
             ->orderBy('visited_at')
             ->get()
@@ -32,16 +32,20 @@ class VisitExportController extends Controller
                 $v->student->nis ?? '-',
                 $v->student->name ?? '-',
                 $v->student->class_name ?? '-',
+                $v->student->entry_year ?? '-',
+                $v->student->major_code ?? '-',
             ]);
 
         $export = new class($visits) implements FromCollection, WithHeadings {
             public function __construct(private $data) {}
             public function collection() { return $this->data; }
             public function headings(): array {
-                return ['Tanggal', 'Jam', 'NIS', 'Nama Siswa', 'Kelas'];
+                return ['Tanggal', 'Jam', 'NIS', 'Nama Siswa', 'Kelas', 'Tahun Masuk', 'Jurusan'];
             }
         };
 
-        return Excel::download($export, "rekap_kunjungan_{$from}_{$to}.xlsx");
+        $range = ($filters['from'] ?? 'awal').'_'.($filters['to'] ?? 'sekarang');
+
+        return Excel::download($export, "rekap_kunjungan_{$range}.xlsx");
     }
 }

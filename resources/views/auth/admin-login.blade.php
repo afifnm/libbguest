@@ -6,19 +6,19 @@
     <title>Login Admin — {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-[#FAF6EF] dark:bg-[#1C1917] flex items-center justify-center px-4 py-10 font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif">
+<body class="min-h-full bg-[#F4F9FF] dark:bg-[#071827] flex items-center justify-center px-4 py-10 font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif">
 
     <div class="w-full max-w-sm">
         <div class="text-center mb-8">
             <div class="text-5xl mb-3">📚</div>
-            <h1 class="text-2xl font-bold text-[#8B5E3C] dark:text-[#C8A27A]" style="font-family: 'Lora', serif">
+            <h1 class="text-2xl font-bold text-[#0284C7] dark:text-[#7DD3FC]" style="font-family: 'Lora', serif">
                 Pustaka SMKN 2 KA
             </h1>
-            <p class="text-[#9C8F85] dark:text-[#5C5550] text-sm mt-1">Panel Petugas Perpustakaan</p>
+            <p class="text-[#64748B] dark:text-[#7C9AAF] text-sm mt-1">Panel Petugas Perpustakaan</p>
         </div>
 
-        <div class="bg-white dark:bg-[#292524] rounded-2xl shadow-sm border border-[#E8DFD0] dark:border-[#3A3530] p-6">
-            <h2 class="text-lg font-semibold text-center text-[#3F3A34] dark:text-[#E7E0D6] mb-5">
+        <div class="bg-white dark:bg-[#0F2538] rounded-2xl shadow-sm border border-[#D7EAF8] dark:border-[#1E3A4F] p-6">
+            <h2 class="text-lg font-semibold text-center text-[#1E3A5F] dark:text-[#E6F4FF] mb-5">
                 Login Admin
             </h2>
 
@@ -26,10 +26,10 @@
                 @csrf
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-sm font-medium text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">Email</label>
+                        <label class="block text-sm font-medium text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">Email</label>
                         <input type="email" name="email" value="{{ old('email') }}" autofocus
-                            class="w-full border rounded-xl px-4 py-3 text-base bg-white dark:bg-[#1C1917] text-[#3F3A34] dark:text-[#E7E0D6] placeholder-[#9C8F85] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C] transition-all
-                                   {{ $errors->has('email') ? 'border-red-400' : 'border-[#E8DFD0] dark:border-[#3A3530]' }}"
+                            class="w-full border rounded-xl px-4 py-3 text-base bg-white dark:bg-[#071827] text-[#1E3A5F] dark:text-[#E6F4FF] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition-all
+                                   {{ $errors->has('email') ? 'border-red-400' : 'border-[#D7EAF8] dark:border-[#1E3A4F]' }}"
                             placeholder="email@smkn2ka.sch.id">
                         @error('email')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
@@ -37,9 +37,9 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-[#3F3A34] dark:text-[#E7E0D6] mb-1.5">Password</label>
+                        <label class="block text-sm font-medium text-[#1E3A5F] dark:text-[#E6F4FF] mb-1.5">Password</label>
                         <input type="password" name="password"
-                            class="w-full border border-[#E8DFD0] dark:border-[#3A3530] rounded-xl px-4 py-3 text-base bg-white dark:bg-[#1C1917] text-[#3F3A34] dark:text-[#E7E0D6] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C] transition-all"
+                            class="w-full border border-[#D7EAF8] dark:border-[#1E3A4F] rounded-xl px-4 py-3 text-base bg-white dark:bg-[#071827] text-[#1E3A5F] dark:text-[#E6F4FF] focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition-all"
                             placeholder="Password">
                         @error('password')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
@@ -47,15 +47,22 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full bg-[#8B5E3C] hover:bg-[#7A5235] text-white font-semibold py-3 rounded-xl transition-colors duration-150 active:scale-95 min-h-[48px]">
+                        class="w-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold py-3 rounded-xl transition-colors duration-150 active:scale-95 min-h-[48px]">
                         Masuk
                     </button>
+
+                    <div class="flex items-start gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-2.5 text-xs leading-relaxed text-[#075985] dark:border-[#164E63] dark:bg-[#082F49]/50 dark:text-[#BAE6FD]">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <p>Login tetap aktif di perangkat ini sampai Anda memilih Logout. Selalu logout jika menggunakan perangkat bersama.</p>
+                    </div>
                 </div>
             </form>
         </div>
 
-        <p class="text-center mt-4 text-xs text-[#9C8F85] dark:text-[#5C5550]">
-            <a href="{{ route('login') }}" class="text-[#8B5E3C] dark:text-[#C8A27A] hover:underline">
+        <p class="text-center mt-4 text-xs text-[#64748B] dark:text-[#7C9AAF]">
+            <a href="{{ route('login') }}" class="text-[#0284C7] dark:text-[#7DD3FC] hover:underline">
                 ← Kembali ke Login Siswa
             </a>
         </p>
